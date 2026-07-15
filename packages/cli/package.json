@@ -1,7 +1,7 @@
 {
   "name": "@agent-git/cli",
   "type": "module",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Command-line adapter for Agent-Git Git checkpoint workflows.",
   "license": "MIT",
   "exports": {
