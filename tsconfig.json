@@ -7,8 +7,7 @@
     "paths": {
       "@agent-git/cli": ["./packages/cli/src/index.ts"],
       "@agent-git/core": ["./packages/core/src/index.ts"],
-      "@agent-git/mcp": ["./packages/mcp/src/index.ts"],
-      "@agent-git/skill": ["./packages/skill/src/index.ts"]
+      "@agent-git/mcp": ["./packages/mcp/src/index.ts"]
     },
     "resolveJsonModule": true,
     "types": ["node"],

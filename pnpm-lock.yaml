@@ -129,12 +129,6 @@ importers:
         specifier: workspace:*
         version: link:../typescript-config
 
-  packages/skill:
-    devDependencies:
-      '@agent-git/typescript-config':
-        specifier: workspace:*
-        version: link:../typescript-config
-
   packages/typescript-config:
     devDependencies:
       tsdown:

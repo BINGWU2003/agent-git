@@ -30,7 +30,7 @@ Agent-Git 用临时 checkpoint 保护任务开始前或阶段之间已有的工�
 | 使用场景 | 推荐入口 | 说明 |
 | --- | --- | --- |
 | 在终端中直接使用 | `@agent-git/cli` | 命令明确，适合人工调用和脚本。 |
-| 使用支持 Skills 的 Agent | `@agent-git/skill` + CLI | Skill 指导 Agent 按安全流程调用 CLI。 |
+| 使用支持 Skills 的 Agent | `skills/agent-git` + CLI | Skill 指导 Agent 按安全流程调用 CLI。 |
 | 使用支持 MCP tools 的 Agent 客户端 | `@agent-git/mcp` | 客户端通过 stdio MCP Server 调用结构化 tools。 |
 | 在项目代码中复用业务逻辑 | `@agent-git/core` | 内部核心包，不单独发布。 |
 
@@ -69,19 +69,15 @@ npx -y @agent-git/cli@latest status --workspace "D:\files\project"
 
 ### Skill
 
-在目标项目根目录执行：
+推荐使用 `skills` CLI 从本仓库安装：
 
 ```bash
-npx -y @agent-git/skill@latest install --target codex
+npx skills add BINGWU2003/agent-git
 ```
 
-安装到所有支持的客户端目录：
+也可以手动将 [`skills/agent-git/SKILL.md`](./skills/agent-git/SKILL.md) 复制到对应客户端的 skills 目录（例如 `.claude/skills/agent-git/SKILL.md`、`.codex/skills/agent-git/SKILL.md` 或 `.opencode/skills/agent-git/SKILL.md`）。
 
-```bash
-npx -y @agent-git/skill@latest install --target all --force
-```
-
-Skill 只安装工作流说明，实际 Git 操作仍通过 Agent-Git CLI 执行。安装目标、覆盖和升级方法参见 [`@agent-git/skill` 文档](./packages/skill/README.md)。
+Skill 只包含工作流说明，不执行 Git 命令也不依赖 MCP Server；实际 Git 操作仍通过 `@agent-git/cli` 执行。
 
 ### MCP Server
 
@@ -120,15 +116,16 @@ Agent-Git 会真实修改 Git 暂存区和提交历史，执行前请确认操�
 | `@agent-git/core` | Git checkpoint 工作流的核心业务逻辑。 | [README](./packages/core/README.md) |
 | `@agent-git/mcp` | 面向支持 MCP tools 的 Agent 客户端。 | [README](./packages/mcp/README.md) |
 | `@agent-git/cli` | 供 Skill 工作流和终端直接调用。 | [README](./packages/cli/README.md) |
-| `@agent-git/skill` | 可安装的 Agent-Git 工作流说明。 | [README](./packages/skill/README.md) |
 | `@agent-git/typescript-config` | 共享 TypeScript 和 tsdown 配置。 | [README](./packages/typescript-config/README.md) |
+
+Agent Skill 位于根目录 [`skills/agent-git/SKILL.md`](./skills/agent-git/SKILL.md)，直接通过 GitHub 仓库分发，不作为独立 npm 包发布。
 
 ## 架构原则
 
 - `core` 负责 Git 命令、workspace 校验、checkpoint 识别、回滚和 squash 行为。
 - `mcp` 负责 MCP schema、tool 注册、结果格式化和错误包装。
 - `cli` 负责命令解析、终端输出和退出码。
-- `skill` 负责工作流说明和不同 Agent 客户端的安装路径。
+- `skills/agent-git` 负责维护面向 AI 编程助手的 Agent Skill 工作流说明。
 - `typescript-config` 负责共享 TypeScript 相关配置。
 
 适配层不能复制 `core` 的 Git 业务逻辑。
@@ -149,7 +146,6 @@ pnpm run build
 ```bash
 pnpm --filter @agent-git/cli start -- status --workspace /path/to/repo
 pnpm --filter @agent-git/mcp start
-pnpm --filter @agent-git/skill start -- install --target codex
 ```
 
 ## 发布
@@ -162,7 +158,7 @@ pnpm version-packages
 pnpm release
 ```
 
-可发布包包括 `@agent-git/mcp`、`@agent-git/cli` 和 `@agent-git/skill`。
+可发布包包括 `@agent-git/mcp` 和 `@agent-git/cli`。
 
 内部包不参与发布：
 

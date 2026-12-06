@@ -6,7 +6,6 @@
 
 - `@agent-git/mcp`
 - `@agent-git/cli`
-- `@agent-git/skill`
 
 内部包不发布，已在 Changesets 配置中 ignore：
 
