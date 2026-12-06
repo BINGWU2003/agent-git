@@ -7,12 +7,12 @@
   "description": "Git workflow toolkit for AI coding agents.",
   "author": "",
   "license": "MIT",
-  "homepage": "https://github.com/agent-git/agent-git#readme",
+  "homepage": "https://github.com/BINGWU2003/agent-git#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/agent-git/agent-git.git"
+    "url": "git+https://github.com/BINGWU2003/agent-git.git"
   },
-  "bugs": "https://github.com/agent-git/agent-git/issues",
+  "bugs": "https://github.com/BINGWU2003/agent-git/issues",
   "keywords": [],
   "sideEffects": false,
   "scripts": {

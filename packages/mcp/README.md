@@ -4,7 +4,7 @@ Agent-Git 的 MCP Server 适配包，面向支持 MCP tools 的 Agent 客户端�
 
 它把 `@agent-git/core` 的能力注册为 MCP tools，并将结构化业务结果格式化为文本响应。MCP 层只负责 schema、tool 注册、响应格式化和错误包装，不直接实现 Git 业务逻辑。
 
-`@agent-git/skill` 使用 CLI 作为运行时入口，不通过本 MCP Server 执行。
+Agent-Git Skill（[`skills/agent-git/SKILL.md`](../../skills/agent-git/SKILL.md)）使用 CLI 作为运行时入口，不通过本 MCP Server 执行。
 
 ## 前置条件
 

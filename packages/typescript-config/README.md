@@ -29,7 +29,6 @@ export { nodeBinConfig as default } from '@agent-git/typescript-config/node'
 - `@agent-git/core`
 - `@agent-git/mcp`
 - `@agent-git/cli`
-- `@agent-git/skill`
 
 ## 包边界
 

@@ -1,6 +1,6 @@
 # @agent-git/cli
 
-Agent-Git 的命令行入口，供终端用户直接调用，也是 `@agent-git/skill` 工作流的运行时入口。
+Agent-Git 的命令行入口，供终端用户直接调用，也是 Agent-Git Skill 工作流的运行时入口。
 
 CLI 负责解析命令、格式化终端输出并调用 `@agent-git/core`；它不重复实现 Git 业务逻辑。
 

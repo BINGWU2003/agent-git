@@ -18,7 +18,7 @@ pnpm run build
 - `packages/core`：Git checkpoint 工作流核心逻辑。
 - `packages/mcp`：MCP Server 适配器。
 - `packages/cli`：CLI 适配器。
-- `packages/skill`：Agent Skill 安装器和 Skill 模板。
+- `skills/agent-git`：Agent Skill 工作流说明（`SKILL.md`）。
 - `packages/typescript-config`：共享 TypeScript 和 tsdown 配置。
 
 ## 代码边界
@@ -48,7 +48,6 @@ pnpm changeset
 
 - `@agent-git/mcp`
 - `@agent-git/cli`
-- `@agent-git/skill`
 
 内部包不参与发布：
 
